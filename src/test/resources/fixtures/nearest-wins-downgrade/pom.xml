@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Fixture: nearest-wins downgrade.
+
+  This pom declares commons-lang3 3.9 directly while testcontainers
+  transitively requests a newer commons-lang3 (via commons-compress).
+  Maven's nearest-wins mediation makes the direct 3.9 win, silently
+  downgrading the newer transitive request — the classic footgun this
+  project exists to explain.
+
+  Expected analysis result: exactly one conflict, commons-lang3,
+  winner 3.9, loser on the path testcontainers -> commons-compress.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>fixtures</groupId>
+    <artifactId>nearest-wins-downgrade</artifactId>
+    <version>1.0</version>
+    <dependencies>
+        <dependency>
+            <groupId>org.testcontainers</groupId>
+            <artifactId>testcontainers</artifactId>
+            <version>2.0.5</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.9</version>
+        </dependency>
+    </dependencies>
+</project>
