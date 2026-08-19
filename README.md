@@ -1,4 +1,5 @@
 # dependency-doc
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/sindhunaydu/dependency-doc)
 
 **An MCP server that explains Maven dependency resolution.** Ask your AI assistant *why* a version is on your classpath — and get the actual answer: which rule decided, who requested what, and the full path of the dependency that dragged it in.
 
